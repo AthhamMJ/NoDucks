@@ -3,9 +3,7 @@ import cors from "cors";
 import authRoutes from "./routes/authRoutes.js";
 import { protect } from "./middleware/authMiddleware.js";
 import { getDBStatus } from "./config/db.js";
-import taskRoutes from "./routes/taskRoutes.js";
 import subjectRoutes from "./routes/subjectRoutes.js";
-import noteRoutes from "./routes/noteRoutes.js";
 import tutorRoutes from "./routes/tutorRoutes.js";
 import lessonRoutes from "./routes/lessonRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
@@ -46,8 +44,6 @@ app.use("/api/subjects", subjectRoutes);
 app.use("/api/tutor", tutorRoutes);
 app.use("/api/lessons", lessonRoutes);
 app.use("/api/search", searchRoutes);
-app.use("/api/tasks", taskRoutes);
-app.use("/api/notes/", noteRoutes);
 app.use("/api/videos", videoRoutes);
 
 // Protected Route

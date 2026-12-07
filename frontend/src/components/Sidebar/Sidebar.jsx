@@ -5,9 +5,6 @@ import { useAuth } from "../../context/AuthContext";
 import {
   LayoutDashboard,
   Sparkles,
-  ListTodo,
-  NotebookPen,
-  FlaskConical,
   Settings,
   PanelLeftClose,
   PanelLeftOpen,
@@ -17,8 +14,6 @@ import {
 const links = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/ai-coaching", label: "AI Coaching", icon: Sparkles },
-  { to: "/tasks", label: "Task Lists", icon: ListTodo },
-  { to: "/notes", label: "Notes", icon: NotebookPen },
 ];
 
 export default function Sidebar({ collapsed, onToggle }) {
@@ -80,18 +75,6 @@ export default function Sidebar({ collapsed, onToggle }) {
             <span className={styles.label}>Admin</span>
           </NavLink>
         )}
-
-        <span
-          className={`${styles.link} ${styles.disabled}`}
-          aria-disabled="true"
-          title={collapsed ? "Experiment lab (Soon)" : undefined}
-        >
-          <span className={styles.icon}>
-            <FlaskConical size={17} strokeWidth={1.5} />
-          </span>
-
-          <span className={styles.label}>Experiment lab (Soon)</span>
-        </span>
       </nav>
 
       <div className={styles.bottom}>

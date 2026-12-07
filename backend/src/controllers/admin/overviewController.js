@@ -1,5 +1,4 @@
 import User from "../../models/User.js";
-import Task from "../../models/Task.js";
 import AiUsage from "../../models/admin/AiUsage.js";
 import { currentPeriod } from "../../config/aiQuotas.js";
 
@@ -7,10 +6,9 @@ export const getOverview = async (req, res) => {
   try {
     const period = currentPeriod();
     const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
-    const [totalUsers, newUsers, totalTasks, aiTotals] = await Promise.all([
+    const [totalUsers, newUsers, aiTotals] = await Promise.all([
       User.countDocuments(),
       User.countDocuments({ createdAt: { $gte: sevenDaysAgo } }),
-      Task.countDocuments(),
       AiUsage.aggregate([
         { $match: { period } },
         {
@@ -38,7 +36,6 @@ export const getOverview = async (req, res) => {
       stats: {
         totalUsers,
         newUsers7d: newUsers,
-        totalTasks,
         aiUsersThisMonth: ai.aiUsers,
         aiRequestsThisMonth: ai.aiRequests,
         aiErrorsThisMonth: ai.aiErrors,

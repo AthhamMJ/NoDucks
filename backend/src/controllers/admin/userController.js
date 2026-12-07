@@ -1,10 +1,8 @@
 import mongoose from "mongoose";
 import User from "../../models/User.js";
-import Task from "../../models/Task.js";
 import Lesson from "../../models/Lesson.js";
 import Chat from "../../models/Chat.js";
 import AiUsage from "../../models/admin/AiUsage.js";
-import Note from "../../models/Note.js";
 import Subject from "../../models/Subject.js";
 
 export const getUsers = async (req, res) => {
@@ -124,8 +122,6 @@ export const updateUser = async (req, res) => {
 //     }
 
 //     await Promise.all([
-//       Task.deleteMany({ user: id }),
-//       Note.deleteMany({ user: id }),
 //       Subject.deleteMany({ user: id }),
 //       Lesson.deleteMany({ userId: id }),
 //       Chat.deleteMany({ userId: id }),

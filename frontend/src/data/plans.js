@@ -5,7 +5,7 @@ export const plans = [
     monthly: 0,
     yearly: 0,
     description: "Get started with the basics.",
-    features: ["Up to 5 subjects", "Tasks and notes", "Basic streak tracking"],
+    features: ["AI Tutor lessons", "Video explanations", "Basic streak tracking"],
   },
   {
     id: "student",
@@ -14,9 +14,9 @@ export const plans = [
     yearly: 39.99,
     description: "Built for students, with discounted pricing.",
     features: [
-      "Unlimited subjects",
-      "AI coaching sessions",
-      "Quizzes from your notes",
+      "Extended AI coaching sessions",
+      "Interactive quizzes",
+      "Video & visual explanations",
       "Priority support",
     ],
     highlighted: true,
@@ -29,7 +29,7 @@ export const plans = [
     description: "Everything, plus early access to new features.",
     features: [
       "Everything in Student",
-      "Experiment Lab access",
+      "Higher monthly AI limits",
       "Advanced progress insights",
       "Early access to new features",
     ],

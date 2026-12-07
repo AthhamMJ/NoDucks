@@ -1,14 +1,10 @@
 import styles from "./Welcome.module.css";
 import { useAuth } from "../../../../context/AuthContext";
-import { fetchTasks } from "../../../../services/taskServices";
-import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 function WelcomeSection() {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const [focusTask, setFocusTask] = useState(null);
-  const [loading, setLoading] = useState(true);
 
   const formattedDateToday = new Date().toLocaleDateString("en-US", {
     weekday: "long",
@@ -16,27 +12,6 @@ function WelcomeSection() {
     day: "numeric",
     year: "numeric",
   });
-
-  useEffect(() => {
-    let ignore = false;
-
-    async function loadFocusTask() {
-      try {
-        const { tasks } = await fetchTasks();
-        const nextTask = tasks.find((task) => !task.is_completed);
-        if (!ignore) setFocusTask(nextTask ?? null);
-      } catch (error) {
-        console.error("Failed to load the focus task:", error);
-      } finally {
-        if (!ignore) setLoading(false);
-      }
-    }
-
-    loadFocusTask();
-    return () => {
-      ignore = true;
-    };
-  }, []);
 
   return (
     <div className={styles.welcomeContent}>
@@ -65,21 +40,10 @@ function WelcomeSection() {
 
           <div className={styles.focusTextDetails}>
             <p className={styles.focusSubheading}>Today's Focus</p>
-            {loading ? (
-              <p className={styles.loadingState}>Loading focus task...</p>
-            ) : focusTask ? (
-              <>
-                <h3 className={styles.taskTitle}>{focusTask.title}</h3>
-                {focusTask.description && (
-                  <p className={styles.taskDescription}>{focusTask.description}</p>
-                )}
-              </>
-            ) : (
-              <>
-                <h3 className={styles.taskTitle}>No Tasks Yet</h3>
-                <p className={styles.taskDescription}>Add a task to set your focus target.</p>
-              </>
-            )}
+            <h3 className={styles.taskTitle}>AI Tutor &amp; Video Explanations</h3>
+            <p className={styles.taskDescription}>
+              Start a personalized AI coaching session with visual and video explanations.
+            </p>
           </div>
         </div>
 
@@ -87,7 +51,6 @@ function WelcomeSection() {
           <button
             className={styles.startButton}
             onClick={() => navigate("/ai-coaching")}
-            disabled={loading}
           >
             Start
           </button>

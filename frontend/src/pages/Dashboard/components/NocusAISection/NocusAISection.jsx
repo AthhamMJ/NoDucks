@@ -25,11 +25,6 @@ export default function NocusAISection() {
         />
         <button type="submit" aria-label="Send">↑</button>
       </form>
-
-      <div className={styles.actions}>
-        <button onClick={() => navigate('/tasks')}>＋ <span>Add Task</span></button>
-        <button onClick={() => navigate('/notes')}>✎ <span>Take Notes</span></button>
-      </div>
     </div>
   );
 }

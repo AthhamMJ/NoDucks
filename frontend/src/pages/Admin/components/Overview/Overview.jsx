@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import {
   Users,
   UserPlus,
-  ListTodo,
   Activity,
   Sparkles,
   TriangleAlert,
@@ -53,7 +52,6 @@ export default function Overview() {
   const cards = [
     { label: "Total Users", value: stats?.totalUsers, icon: Users },
     { label: "New Users (7 days)", value: stats?.newUsers7d, icon: UserPlus },
-    { label: "Tasks Created", value: stats?.totalTasks, icon: ListTodo },
     {
       label: "AI Users (this month)",
       value: stats?.aiUsersThisMonth,
